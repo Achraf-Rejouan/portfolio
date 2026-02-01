@@ -31,7 +31,7 @@ export default function Intro() {
             }}
           >
           <Image
-            src="/photoMe.jpg"
+            src="/photoMe.png"
             alt="Achraf portrait"
             width={384}
             height={384}
