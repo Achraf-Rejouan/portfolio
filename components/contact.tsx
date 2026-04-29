@@ -10,6 +10,8 @@ import toast from "react-hot-toast";
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
+  const fieldClassName =
+    "rounded-xl border-[1.5px] border-gray-300 bg-white px-4 text-gray-900 outline-none transition-all placeholder:text-gray-500 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/20 dark:border-white/25 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-white dark:focus:ring-white/20";
 
   return (
     <motion.section
@@ -42,7 +44,7 @@ export default function Contact() {
       <form
         className="mt-10 flex flex-col dark:text-black"
         action={async (formData) => {
-          const { data, error } = await sendEmail(formData);
+          const { error } = await sendEmail(formData);
 
           if (error) {
             toast.error(error);
@@ -53,17 +55,17 @@ export default function Contact() {
         }}
       >
         <input
-          className="h-14 px-4 rounded-lg borderBlack dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
+          className={`h-14 ${fieldClassName}`}
           name="senderEmail"
           type="email"
           required
           maxLength={500}
-          placeholder="Your email"
+          placeholder="Your email address"
         />
         <textarea
-          className="h-52 my-3 rounded-lg borderBlack p-4 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
+          className={`my-3 h-52 p-4 ${fieldClassName}`}
           name="message"
-          placeholder="Your message"
+          placeholder="Write your message here"
           required
           maxLength={5000}
         />

@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { projectsData } from "@/lib/data";
+import type { ProjectData } from "@/lib/data";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { FaGithub } from "react-icons/fa";
 
-type ProjectProps = (typeof projectsData)[number];
+type ProjectProps = ProjectData;
 
 export default function Project({
   title,
@@ -14,62 +15,109 @@ export default function Project({
   tags,
   imageUrl,
   url,
+  githubUrl,
+  status,
+  featured,
 }: ProjectProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["0 1", "1.33 1"],
+    offset: ["0 1", "1.2 1"],
   });
-  const scaleProgess = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
+  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
 
   return (
-    <motion.div
+    <motion.article
       ref={ref}
       style={{
-        scale: scaleProgess,
-        opacity: opacityProgess,
+        scale: scaleProgress,
+        opacity: opacityProgress,
       }}
-      className="group mb-3 sm:mb-8 last:mb-0"
+      className="group flex h-full flex-col overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition hover:bg-gray-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
     >
-      <Link href={url} target="_blank" rel="noopener noreferrer">
-        <section className="cursor-pointer bg-gray-100 max-w-[42rem] border border-black/5 rounded-lg overflow-hidden sm:pr-8 relative sm:h-[20rem] hover:bg-gray-200 transition sm:group-even:pl-8 dark:text-white dark:bg-white/10 dark:hover:bg-white/20">
-          <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
-            <h3 className="text-2xl font-semibold">{title}</h3>
-            <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">
-              {description}
-            </p>
-            <ul className="flex flex-wrap mt-4 gap-2 sm:mt-auto">
-              {tags.map((tag, index) => (
-                <li
-                  className="bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white rounded-full dark:text-white/70"
-                  key={index}
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          </div>
-
+      <div className="relative aspect-[16/10] overflow-hidden bg-gray-200 dark:bg-white/5">
+        {imageUrl ? (
           <Image
             src={imageUrl}
-            alt="Project I worked on"
+            alt={`${title} preview`}
+            fill
             quality={95}
-            className="absolute hidden sm:block top-8 -right-40 w-[28.25rem] rounded-t-lg shadow-2xl
-          transition 
-          group-hover:scale-[1.04]
-          group-hover:-translate-x-3
-          group-hover:translate-y-3
-          group-hover:-rotate-2
-
-          group-even:group-hover:translate-x-3
-          group-even:group-hover:translate-y-3
-          group-even:group-hover:rotate-2
-
-          group-even:right-[initial] group-even:-left-40"
+            sizes="(min-width: 768px) 32rem, 100vw"
+            className="object-cover transition duration-300 group-hover:scale-[1.03]"
           />
-        </section>
-      </Link>
-    </motion.div>
+        ) : (
+          <div className="flex h-full flex-col justify-between bg-gray-950 p-5 text-white">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-teal-200">
+              <span>TalentMatcher</span>
+              <span>AI Scoring</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              {["Gateway", "Kafka", "NLP", "Oracle"].map((item) => (
+                <div
+                  className="rounded-md border border-white/10 bg-white/10 px-3 py-2"
+                  key={item}
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+            <div className="h-2 rounded-full bg-white/10">
+              <div className="h-2 w-4/5 rounded-full bg-teal-300"></div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap gap-2">
+          {featured && (
+            <span className="rounded-full border border-gray-900/10 bg-white px-3 py-1 text-xs font-semibold text-gray-800 dark:border-white/10 dark:bg-white/10 dark:text-white/80">
+              Featured
+            </span>
+          )}
+          {status && (
+            <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-100">
+              {status}
+            </span>
+          )}
+          {githubUrl && (
+            <Link
+              className="inline-flex items-center gap-1 rounded-full border border-gray-900/10 bg-white px-3 py-1 text-xs font-semibold text-gray-800 transition hover:border-gray-900/30 hover:text-gray-950 dark:border-white/10 dark:bg-white/10 dark:text-white/80 dark:hover:border-white/30 dark:hover:text-white"
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaGithub />
+              GitHub
+            </Link>
+          )}
+        </div>
+
+        <h3 className="text-2xl font-semibold">{title}</h3>
+        <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">
+          {description}
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li
+              className="rounded-full bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white dark:text-white/80"
+              key={tag}
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          className="mt-5 inline-flex w-fit items-center rounded-full border border-gray-900/20 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-gray-900 hover:bg-gray-900 hover:text-white dark:border-white/20 dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-gray-900"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {githubUrl === url ? "View GitHub" : "View project"}
+        </Link>
+      </div>
+    </motion.article>
   );
 }

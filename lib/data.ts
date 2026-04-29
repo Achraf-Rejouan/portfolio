@@ -2,9 +2,10 @@ import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { SiSpringboot, SiApachekafka } from "react-icons/si";
 import { LuGraduationCap } from "react-icons/lu";
+import type { StaticImageData } from "next/image";
 import fadhakkerImg from "@/public/fadhakker.png";
 import chattyImg from "@/public/chatty.png";
-import symfonyImg from "@/public/symfonyImg.png";
+import MeditrackImg from "@/public/MeditrackImg.png";
 
 export const links = [
   {
@@ -60,7 +61,36 @@ export const experiencesData = [
   },
 ] as const;
 
+export type ProjectData = {
+  title: string;
+  description: string;
+  tags: readonly string[];
+  imageUrl?: StaticImageData;
+  url: string;
+  githubUrl?: string;
+  status?: string;
+  featured?: boolean;
+};
+
 export const projectsData = [
+  {
+    title: "TalentMatcher — AI Talent Platform",
+    description:
+        "An AI-powered IT talent platform built with 6 Spring Boot/FastAPI microservices, Apache Kafka, Oracle XE 21c, Keycloak OAuth2/PKCE, Angular 17, and SBERT-based hybrid scoring.",
+    tags: [
+      "Spring Boot",
+      "FastAPI",
+      "Kafka",
+      "Oracle XE",
+      "Keycloak",
+      "Angular 17",
+      "SBERT",
+    ],
+    url: "https://github.com/Achraf-Rejouan/Talent_Matcher",
+    githubUrl: "https://github.com/Achraf-Rejouan/Talent_Matcher",
+    status: "In progress",
+    featured: true,
+  },
   {
     title: "Chatty — Real-Time Chat Application",
     description:
@@ -82,56 +112,58 @@ export const projectsData = [
     description:
         "A healthcare appointment system built with Spring Boot and PostgreSQL. Implements RBAC, scheduling conflict prevention.",
     tags: ["Spring Boot", "PostgreSQL", "Angular 17", "Docker"],
-    imageUrl: symfonyImg, // replace with MediTrack screenshot when available
-    url: "https://github.com/Achraf-Rejouan",
+    imageUrl: MeditrackImg,
+    url: "https://github.com/Achraf-Rejouan/MediTrack",
+    githubUrl: "https://github.com/Achraf-Rejouan/Talent_Matcher",
   },
-] as const;
+] satisfies readonly ProjectData[];
 
 export const skillsData = [
-  // Backend
-  "Java",
-  "Spring Boot",
-  "Spring Security",
-  "Spring Data JPA",
-  "Hibernate",
-  "REST APIs",
-  "Microservices",
-  // Distributed Systems
-  "Apache Kafka",
-  "Event-Driven Architecture",
-  "OAuth2",
-  "Keycloak",
-  "JWT",
-  // AI / NLP
-  "SBERT",
-  "NLP",
-  "Explainable AI",
-  // Databases
-  "Oracle XE",
-  "PostgreSQL",
-  "MySQL",
-  "MongoDB",
-  "PL/SQL",
-  // DevOps & Tooling
-  "Docker",
-  "Git",
-  "GitHub",
-  "Maven",
-  "CI/CD",
-  "Linux",
-  // Frontend
-  "Angular",
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  // Testing
-  "JUnit",
-  "Mockito",
-  "ISTQB",
-  // Other
-  "Node.js",
-  "Express",
-  "WebSockets",
-  "Symfony",
+  {
+    title: "Backend",
+    skills: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA",
+      "Hibernate",
+      "REST APIs",
+      "Microservices",
+      "Node.js",
+      "Express",
+      "Symfony",
+      "Oracle XE",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "PL/SQL",
+    ],
+  },
+  {
+    title: "Frontend",
+    skills: ["Angular", "React", "Next.js", "TypeScript", "Tailwind CSS", "WebSockets"],
+  },
+  {
+    title: "DevOps",
+    skills: [
+      "Docker",
+      "Apache Kafka",
+      "Event-Driven Architecture",
+      "Keycloak",
+      "OAuth2",
+      "JWT",
+      "Git",
+      "GitHub",
+      "Maven",
+      "CI/CD",
+      "Linux",
+      "JUnit",
+      "Mockito",
+      "ISTQB",
+    ],
+  },
+  {
+    title: "AI/ML",
+    skills: ["SBERT", "NLP", "Explainable AI"],
+  },
 ] as const;
