@@ -6,6 +6,7 @@ import type { StaticImageData } from "next/image";
 import fadhakkerImg from "@/public/fadhakker.png";
 import chattyImg from "@/public/chatty.png";
 import MeditrackImg from "@/public/MeditrackImg.png";
+import talentMatcherImg from "@/public/talentMatcherImg.png";
 
 export const links = [
   {
@@ -36,28 +37,36 @@ export const links = [
 
 export const experiencesData = [
   {
-    title: "Student — ISET Djerba & ISET Zaghouan",
+    title: "Licence Appliquée en Informatique — ISET Zaghouan",
     location: "Tunisia",
     description:
-        "Studied Computer Science Technologies at ISET Djerba (2022–2024), then transferred to ISET Zaghouan to complete a Licence Appliquée en Informatique specializing in Information Systems Development (expected 2026).",
+        "Graduated with Excellent distinction. Specialized in Information Systems Development (2024–2026).",
     icon: React.createElement(LuGraduationCap),
-    date: "2022 – 2026",
+    date: "2024 – 2026",
   },
   {
-    title: "MERN Stack Developer Intern",
-    location: "M-IT Manouba, Tunisia",
+    title: "Bachelor's Degree — Computer Science Technologies — ISET Djerba",
+    location: "Tunisia",
     description:
-        "Built full-stack web applications using React, Node.js, Express, and MongoDB. Developed REST APIs, optimized database queries, and delivered end-to-end features in a fast-paced agency environment.",
-    icon: React.createElement(CgWorkAlt),
-    date: "Jan – Feb 2025",
+        "Studied Computer Science Technologies at ISET Djerba (2022–2024).",
+    icon: React.createElement(LuGraduationCap),
+    date: "2022 – 2024",
   },
   {
     title: "Software Developer Intern",
     location: "Arabsoft, Tunis, Tunisia",
     description:
-        "Engineered Spring Boot backend services with JWT/RBAC authentication, JPA persistence, and structured REST error handling. Containerized the full service stack with Docker for consistent dev and staging environments.",
+        "Developed secure backend services using Spring Boot, Spring Security, JPA/Hibernate, and REST APIs with JWT authentication and role-based access control. Designed database persistence layers and implemented structured exception handling following clean architecture practices. Containerized application services using Docker, improving development environment consistency and deployment reliability.",
     icon: React.createElement(SiSpringboot),
     date: "Jan – Feb 2026",
+  },
+  {
+    title: "Full-Stack Developer Intern",
+    location: "M-IT Manouba, Tunisia",
+    description:
+        "Developed full-stack web features using React, Node.js, Express.js, MongoDB, and REST API architecture. Improved application structure through reusable frontend components, database query optimization, and clean JavaScript development practices.",
+    icon: React.createElement(CgWorkAlt),
+    date: "Jan – Feb 2025",
   },
 ] as const;
 
@@ -74,9 +83,9 @@ export type ProjectData = {
 
 export const projectsData = [
   {
-    title: "TalentMatcher — AI Talent Platform",
+    title: "TalentMatcher — AI-Powered Recruitment Platform",
     description:
-        "An AI-powered IT talent platform built with 6 Spring Boot/FastAPI microservices, Apache Kafka, Oracle XE 21c, Keycloak OAuth2/PKCE, Angular 17, and SBERT-based hybrid scoring.",
+        "Final graduation project. Microservices architecture with 6 Spring Boot services, Kafka event-driven communication, Oracle XE 21c, Keycloak OAuth2/PKCE, Angular 17, and SBERT-based semantic matching with explainable AI.",
     tags: [
       "Spring Boot",
       "FastAPI",
@@ -85,17 +94,18 @@ export const projectsData = [
       "Keycloak",
       "Angular 17",
       "SBERT",
+      "Docker",
     ],
     url: "https://github.com/Achraf-Rejouan/Talent_Matcher",
     githubUrl: "https://github.com/Achraf-Rejouan/Talent_Matcher",
-    status: "In progress",
+    imageUrl: talentMatcherImg,
     featured: true,
   },
   {
     title: "Chatty — Real-Time Chat Application",
     description:
-        "A real-time chat application supporting 100+ concurrent users, built with React, TypeScript, Node.js, Express, and Socket.io.",
-    tags: ["React", "TypeScript", "Node.js", "Express", "Socket.io", "Tailwind CSS"],
+        "A real-time messaging platform supporting 100+ concurrent users, built with MongoDB, Express.js, React, Node.js, Socket.io, and JWT authentication.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "JWT"],
     imageUrl: chattyImg,
     url: "https://real-time-chat-app-cpsx.onrender.com/",
   },
@@ -108,62 +118,54 @@ export const projectsData = [
     url: "https://fa-dhakker.vercel.app/",
   },
   {
-    title: "MediTrack — Appointment Management System",
+    title: "MediTrack — Healthcare Appointment Platform",
     description:
-        "A healthcare appointment system built with Spring Boot and PostgreSQL. Implements RBAC, scheduling conflict prevention.",
-    tags: ["Spring Boot", "PostgreSQL", "Angular 17", "Docker"],
+        "A healthcare appointment management backend built with Spring Boot, PostgreSQL, and JPA/Hibernate, implementing REST APIs, RBAC, and scheduling conflict prevention.",
+    tags: ["Spring Boot", "PostgreSQL", "JPA", "Hibernate", "Docker"],
     imageUrl: MeditrackImg,
     url: "https://github.com/Achraf-Rejouan/MediTrack",
-    githubUrl: "https://github.com/Achraf-Rejouan/Talent_Matcher",
+    githubUrl: "https://github.com/Achraf-Rejouan/MediTrack",
   },
 ] satisfies readonly ProjectData[];
 
 export const skillsData = [
   {
+    title: "Languages",
+    skills: ["Java", "JavaScript", "TypeScript", "PHP"],
+  },
+  {
     title: "Backend",
     skills: [
-      "Java",
       "Spring Boot",
       "Spring Security",
-      "Spring Data JPA",
-      "Hibernate",
-      "REST APIs",
-      "Microservices",
       "Node.js",
-      "Express",
+      "Express.js",
       "Symfony",
-      "Oracle XE",
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "PL/SQL",
+      "REST APIs",
     ],
   },
   {
     title: "Frontend",
-    skills: ["Angular", "React", "Next.js", "TypeScript", "Tailwind CSS", "WebSockets"],
+    skills: ["Angular", "React", "Next.js", "TypeScript", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS"],
+  },
+  {
+    title: "Databases",
+    skills: ["Oracle XE", "PostgreSQL", "MySQL", "MongoDB", "JPA", "Hibernate"],
+  },
+  {
+    title: "Security",
+    skills: ["OAuth2", "Keycloak", "JWT", "RBAC"],
+  },
+  {
+    title: "Architecture",
+    skills: ["Microservices", "Event-Driven", "Distributed Systems", "Clean Architecture"],
+  },
+  {
+    title: "Messaging",
+    skills: ["Apache Kafka", "Event Streaming"],
   },
   {
     title: "DevOps",
-    skills: [
-      "Docker",
-      "Apache Kafka",
-      "Event-Driven Architecture",
-      "Keycloak",
-      "OAuth2",
-      "JWT",
-      "Git",
-      "GitHub",
-      "Maven",
-      "CI/CD",
-      "Linux",
-      "JUnit",
-      "Mockito",
-      "ISTQB",
-    ],
-  },
-  {
-    title: "AI/ML",
-    skills: ["SBERT", "NLP", "Explainable AI"],
+    skills: ["Docker", "Git", "GitHub", "CI/CD", "Linux"],
   },
 ] as const;
