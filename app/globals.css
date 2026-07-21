@@ -173,6 +173,24 @@
     color: var(--accent);
   }
 
+  /* Header when the page is scrolled: translucent paper + hairline base. The
+     color-mix keeps it tied to the --paper token (plain var() colors can't take
+     Tailwind's /opacity modifier). */
+  .chrome-scrolled {
+    background-color: color-mix(in srgb, var(--paper) 85%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Hide the scrollbar on the horizontally-scrollable mobile nav. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Scroll reveal. Scoped to .js (stamped by the inline script in layout) so
      content stays visible if JavaScript never runs. */
   .js .reveal {

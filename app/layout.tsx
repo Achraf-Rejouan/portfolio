@@ -3,7 +3,6 @@ import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import ActiveSectionContextProvider from "@/context/active-section-context";
 import Footer from "@/components/footer";
-import ThemeSwitch from "@/components/theme-switch";
 import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import type { Metadata } from "next";
@@ -54,7 +53,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <body className="relative pt-28 sm:pt-36">
+      <body className="relative pt-16 sm:pt-20">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
 
         <a
@@ -81,7 +80,6 @@ export default function RootLayout({
                 },
               }}
             />
-            <ThemeSwitch />
           </ActiveSectionContextProvider>
         </ThemeContextProvider>
       </body>

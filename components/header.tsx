@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { links } from "@/lib/data";
 import Link from "next/link";
 import clsx from "clsx";
 import { useActiveSectionContext } from "@/context/active-section-context";
+import ThemeSwitch from "./theme-switch";
 
 export default function Header() {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
@@ -13,70 +13,68 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <header className="z-[999] relative">
-      <motion.div
-        className={clsx(
-          "pointer-events-none fixed top-0 left-1/2 h-[4.5rem] w-full rounded-none transition duration-300 sm:top-6 sm:h-[3.25rem] sm:w-[36rem] sm:rounded-full",
-          isScrolled
-            ? "border border-white/40 bg-white/80 shadow-lg shadow-black/[0.03] backdrop-blur-sm dark:border-black/40 dark:bg-gray-900/80"
-            : "border border-transparent bg-white/0 shadow-none backdrop-blur-none dark:bg-gray-900/0"
-        )}
-        initial={{ y: -100, x: "-50%", opacity: 0 }}
-        animate={{ y: 0, x: "-50%", opacity: 1 }}
-      ></motion.div>
+    <header
+      className={clsx(
+        "fixed inset-x-0 top-0 z-[999] transition-colors duration-2",
+        isScrolled ? "chrome-scrolled" : "border-b border-transparent"
+      )}
+    >
+      <div className="wrap">
+        <div className="flex h-16 items-center gap-4">
+          <Link
+            href="#home"
+            onClick={() => {
+              setActiveSection("Home");
+              setTimeOfLastClick(Date.now());
+            }}
+            className="hidden shrink-0 font-display text-lead tracking-tight text-ink sm:block"
+          >
+            Achraf Rejouan
+          </Link>
 
-      <nav className="flex fixed top-[0.15rem] left-1/2 h-12 -translate-x-1/2 py-2 sm:top-[1.7rem] sm:h-[initial] sm:py-0">
-        <ul className="flex w-[22rem] flex-wrap items-center justify-center gap-y-1 text-[0.9rem] font-medium text-gray-500 sm:w-[initial] sm:flex-nowrap sm:gap-5">
-          {links.map((link) => (
-            <motion.li
-              className="h-3/4 flex items-center justify-center relative"
-              key={link.hash}
-              initial={{ y: -100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-            >
-              <Link
-                className={clsx(
-                  "flex w-full items-center justify-center px-3 py-3 hover:text-gray-950 transition dark:text-gray-500 dark:hover:text-gray-300",
-                  {
-                    "text-gray-950 dark:text-gray-200":
-                      activeSection === link.name,
-                  }
-                )}
-                href={link.hash}
-                onClick={() => {
-                  setActiveSection(link.name);
-                  setTimeOfLastClick(Date.now());
-                }}
-              >
-                {link.name}
+          {/* On mobile the nav scrolls horizontally between the edges instead of
+              wrapping or hiding behind a menu. */}
+          <nav
+            aria-label="Primary"
+            className="no-scrollbar min-w-0 flex-1 overflow-x-auto"
+          >
+            <ul className="flex items-center justify-start gap-5 whitespace-nowrap sm:justify-end sm:gap-6">
+              {links.map((link) => {
+                const active = activeSection === link.name;
+                return (
+                  <li key={link.hash}>
+                    <Link
+                      href={link.hash}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => {
+                        setActiveSection(link.name);
+                        setTimeOfLastClick(Date.now());
+                      }}
+                      className={clsx(
+                        "inline-block border-b py-1 text-meta transition-colors duration-1",
+                        active
+                          ? "border-accent text-ink"
+                          : "border-transparent text-ink-muted hover:text-ink"
+                      )}
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-                {link.name === activeSection && (
-                  <motion.span
-                    className="bg-gray-100 rounded-full absolute inset-0 -z-10 dark:bg-gray-800"
-                    layoutId="activeSection"
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 30,
-                    }}
-                  ></motion.span>
-                )}
-              </Link>
-            </motion.li>
-          ))}
-        </ul>
-      </nav>
+          <ThemeSwitch />
+        </div>
+      </div>
     </header>
   );
 }

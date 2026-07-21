@@ -6,13 +6,17 @@ import { BsMoon, BsSun } from "react-icons/bs";
 
 export default function ThemeSwitch() {
   const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
     <button
-      className="fixed bottom-5 right-5 bg-white w-[3rem] h-[3rem] bg-opacity-80 backdrop-blur-[0.5rem] border border-white border-opacity-40 shadow-2xl rounded-full flex items-center justify-center hover:scale-[1.15] active:scale-105 transition-all dark:bg-gray-950"
+      type="button"
       onClick={toggleTheme}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-pressed={isDark}
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-rule-strong text-ink transition-colors duration-1 hover:border-accent hover:text-accent"
     >
-      {theme === "light" ? <BsSun /> : <BsMoon />}
+      {isDark ? <BsMoon aria-hidden="true" /> : <BsSun aria-hidden="true" />}
     </button>
   );
 }
