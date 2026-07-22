@@ -28,7 +28,7 @@ export default function Reveal({
     <Tag
       ref={ref as never}
       className={`reveal ${className}`.trim()}
-      style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}
+      style={{ "--reveal-delay": `${index * 50}ms` } as React.CSSProperties}
     >
       {children}
     </Tag>

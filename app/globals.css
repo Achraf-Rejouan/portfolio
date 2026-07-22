@@ -192,12 +192,14 @@
   }
 
   /* Scroll reveal. Scoped to .js (stamped by the inline script in layout) so
-     content stays visible if JavaScript never runs. */
+     content stays visible if JavaScript never runs. Runs at --dur-2, not
+     --dur-3: screenshot QA showed that at 720ms + stagger, fast scrolling left
+     whole viewports blank while rows waited to fade in. */
   .js .reveal {
     opacity: 0;
-    transform: translateY(12px);
-    transition: opacity var(--dur-3) var(--ease-out),
-      transform var(--dur-3) var(--ease-out);
+    transform: translateY(10px);
+    transition: opacity var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -239,3 +241,4 @@
     transition-duration: 0.01ms !important;
   }
 }
+
