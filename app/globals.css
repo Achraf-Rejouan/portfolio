@@ -209,8 +209,20 @@
      dissolves into the page instead of floating mid-air. (Black here is mask
      alpha, not a color.) */
   .hero-cut {
-    mask-image: linear-gradient(to right, transparent 0%, #000 14%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 14%,
+      #000 88%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 14%,
+      #000 88%,
+      transparent 100%
+    );
   }
 
   /* Hide the scrollbar on the horizontally-scrollable mobile nav. */

@@ -34,7 +34,7 @@ export default function Intro() {
             viewport edge. The glow lives inside so it tracks the figure at
             every breakpoint (a full-container glow read as a gray panel on
             mobile), and the .hero-cut mask fades glow and figure together. */}
-        <div className="hero-cut absolute bottom-0 right-0 aspect-[4/5] h-full md:h-[118%]">
+        <div className="hero-cut absolute bottom-0 right-0 aspect-[4/5] h-full md:right-16 md:h-[105%]">
           <div aria-hidden="true" className="hero-glow absolute inset-0" />
           <Image
             src="/imageME_cutout.png"
