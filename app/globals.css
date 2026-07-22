@@ -239,21 +239,3 @@
     transition-duration: 0.01ms !important;
   }
 }
-
-/* ---------------------------------------------------------------------------
-   Legacy — retained only so the not-yet-refactored components keep rendering.
-   --line-color feeds react-vertical-timeline-component and .borderBlack is used
-   by the current hero. Both are deleted along with their consumers in Phase 4.
-   --------------------------------------------------------------------------- */
-
-html {
-  --line-color: #e5e7eb;
-}
-
-html.dark {
-  --line-color: rgba(255, 255, 255, 0.2);
-}
-
-.borderBlack {
-  @apply border border-black/10;
-}
