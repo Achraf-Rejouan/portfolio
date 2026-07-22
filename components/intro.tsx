@@ -16,42 +16,11 @@ export default function Intro() {
     <section
       id="home"
       ref={ref}
-      className="relative w-full scroll-mt-24 mb-28 sm:mb-40"
+      className="relative mb-28 flex min-h-[calc(100svh-4rem)] w-full flex-col overflow-hidden scroll-mt-24 sm:mb-40 sm:min-h-[calc(100svh-5rem)]"
     >
-      {/* Portrait — full-bleed editorial figure, not a plate. Transparent
-          cutout sitting directly on the page: no frame, no well, no radius.
-          Mobile: in normal flow above the headline, right-anchored. md+:
-          absolute over the right five columns, pulled up past the body's
-          top padding so the head bleeds off the viewport top, flush right,
-          shoulders anchored to (and cropped by) the section's bottom edge.
-          pointer-events-none keeps the overlapped headline area clickable. */}
-      <div className="pointer-events-none relative h-80 w-full sm:h-96 md:absolute md:-top-20 md:bottom-0 md:right-0 md:h-auto md:w-1/2 lg:w-5/12">
-        {/* Aspect-true figure box anchored bottom-right. On md+ it runs 118%
-            of the container's height, so the crown bleeds off the viewport
-            top without object-cover's runaway zoom (the container's aspect
-            varies with content height; the figure's must not). Shoulders span
-            the full source width, so right-0 puts them flush against the
-            viewport edge. The glow lives inside so it tracks the figure at
-            every breakpoint (a full-container glow read as a gray panel on
-            mobile), and the .hero-cut mask fades glow and figure together. */}
-        <div className="hero-cut absolute bottom-0 right-0 aspect-[4/5] h-full md:right-16 md:h-[105%]">
-          <div aria-hidden="true" className="hero-glow absolute inset-0" />
-          <Image
-            src="/imageME_cutout.png"
-            alt="Achraf Rejouan, software developer"
-            fill
-            priority
-            quality={90}
-            sizes="(min-width: 768px) 45vw, 80vw"
-            className="object-contain object-bottom"
-          />
-        </div>
-        <p className="eyebrow absolute bottom-4 left-4 md:left-6">
-          Tunis, Tunisia
-        </p>
-      </div>
-
-      <div className="wrap relative">
+      {/* Text column — vertically centered in the full-screen hero. z-10 so
+          it stays above the portrait, which follows it in the DOM. */}
+      <div className="wrap relative z-10 flex flex-1 flex-col justify-center">
         <p className="eyebrow">Achraf Rejouan / Software Developer</p>
 
         <div className="mt-8 grid-12 items-end gap-y-10">
@@ -117,6 +86,31 @@ export default function Intro() {
           >
             GitHub
           </a>
+        </div>
+      </div>
+
+      {/* Portrait — grounded editorial figure. Aspect-true box anchored to
+          the section's bottom edge and pushed slightly past it (the section's
+          overflow-hidden crops it), so the shoulders genuinely bleed off the
+          bottom; a touch past the right edge too on md+. On md+ the figure
+          runs the full hero height over the right half of the grid, slightly
+          under the headline's column — that overlap is intentional, and
+          pointer-events-none keeps the text column clickable. On mobile it
+          sits in normal flow below the CTAs, right-anchored, so it can never
+          cover text. The glow lives inside the box so it tracks the figure,
+          and .hero-cut fades the source file's hard left shoulder edge. */}
+      <div className="pointer-events-none relative h-[42svh] w-full shrink-0 md:absolute md:inset-0 md:h-auto">
+        <div className="hero-cut absolute -bottom-[4%] right-0 aspect-[4/5] h-[104%] md:-bottom-[3%] md:right-[-2%] md:h-[103%]">
+          <div aria-hidden="true" className="hero-glow absolute inset-0" />
+          <Image
+            src="/imageME_cutout.png"
+            alt="Achraf Rejouan, software developer"
+            fill
+            priority
+            quality={90}
+            sizes="(min-width: 768px) 55vw, 90vw"
+            className="object-contain object-bottom"
+          />
         </div>
       </div>
     </section>
