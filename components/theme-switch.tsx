@@ -14,7 +14,7 @@ export default function ThemeSwitch() {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={isDark}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-rule-strong text-ink transition-colors duration-1 hover:border-accent hover:text-accent"
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-rule-strong bg-paper text-ink transition-colors duration-1 hover:border-accent hover:text-accent"
     >
       {isDark ? <BsMoon aria-hidden="true" /> : <BsSun aria-hidden="true" />}
     </button>

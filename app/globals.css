@@ -183,6 +183,36 @@
     border-bottom: 1px solid var(--rule);
   }
 
+  /* Soft spotlight behind the hero cutout portrait. The figure is a
+     transparent PNG sitting directly on the page, so this is the only thing
+     separating a black suit from a near-black dark-mode ground. Light mode:
+     a whisper of --paper-sunk. Dark mode: a faint lift built from --ink (which
+     is light in dark mode) at low opacity. Both fade to nothing — no box. */
+  .hero-glow {
+    background: radial-gradient(
+      65% 60% at 60% 45%,
+      var(--paper-sunk) 0%,
+      transparent 72%
+    );
+  }
+
+  .dark .hero-glow {
+    background: radial-gradient(
+      65% 60% at 60% 45%,
+      color-mix(in srgb, var(--ink) 9%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  /* The cutout's shoulders run to the source file's edges, so the figure's
+     left side ends in a hard vertical cut. Fade that edge out so the shoulder
+     dissolves into the page instead of floating mid-air. (Black here is mask
+     alpha, not a color.) */
+  .hero-cut {
+    mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+  }
+
   /* Hide the scrollbar on the horizontally-scrollable mobile nav. */
   .no-scrollbar {
     scrollbar-width: none;

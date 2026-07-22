@@ -13,41 +13,54 @@ export default function Intro() {
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 
   return (
-    <section id="home" ref={ref} className="w-full scroll-mt-24 mb-28 sm:mb-40">
-      <div className="wrap">
+    <section
+      id="home"
+      ref={ref}
+      className="relative w-full scroll-mt-24 mb-28 sm:mb-40"
+    >
+      {/* Portrait — full-bleed editorial figure, not a plate. Transparent
+          cutout sitting directly on the page: no frame, no well, no radius.
+          Mobile: in normal flow above the headline, right-anchored. md+:
+          absolute over the right five columns, pulled up past the body's
+          top padding so the head bleeds off the viewport top, flush right,
+          shoulders anchored to (and cropped by) the section's bottom edge.
+          pointer-events-none keeps the overlapped headline area clickable. */}
+      <div className="pointer-events-none relative h-80 w-full sm:h-96 md:absolute md:-top-20 md:bottom-0 md:right-0 md:h-auto md:w-1/2 lg:w-5/12">
+        {/* Aspect-true figure box anchored bottom-right. On md+ it runs 118%
+            of the container's height, so the crown bleeds off the viewport
+            top without object-cover's runaway zoom (the container's aspect
+            varies with content height; the figure's must not). Shoulders span
+            the full source width, so right-0 puts them flush against the
+            viewport edge. The glow lives inside so it tracks the figure at
+            every breakpoint (a full-container glow read as a gray panel on
+            mobile), and the .hero-cut mask fades glow and figure together. */}
+        <div className="hero-cut absolute bottom-0 right-0 aspect-[4/5] h-full md:h-[118%]">
+          <div aria-hidden="true" className="hero-glow absolute inset-0" />
+          <Image
+            src="/imageME_cutout.png"
+            alt="Achraf Rejouan, software developer"
+            fill
+            priority
+            quality={90}
+            sizes="(min-width: 768px) 45vw, 80vw"
+            className="object-contain object-bottom"
+          />
+        </div>
+        <p className="eyebrow absolute bottom-4 left-4 md:left-6">
+          Tunis, Tunisia
+        </p>
+      </div>
+
+      <div className="wrap relative">
         <p className="eyebrow">Achraf Rejouan / Software Developer</p>
 
         <div className="mt-8 grid-12 items-end gap-y-10">
-          {/* Statement — leads, spans most of the width. */}
+          {/* Statement — leads, spans most of the width; on large screens it
+              may run slightly into the portrait's column. Intentional. */}
           <div className="col-span-12 lg:col-span-8">
             <h1 className="text-display text-ink">
               I build secure, event-driven backends.
             </h1>
-          </div>
-
-          {/* Portrait as a plain plate — no ring, no shadow, no emoji. The
-              source is exactly 4:5 on pure white; the hairline frames it and
-              the multiply overlay maps that white onto --paper so it reads as
-              an intentional plate, not a cool rectangle. In dark mode the
-              overlay would crush the photo, so it's hidden and the image is
-              dimmed a touch instead. */}
-          <div className="col-span-7 sm:col-span-4 lg:col-span-3 lg:col-start-10">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-rule bg-paper-sunk">
-              <Image
-                src="/imageME.png"
-                alt="Achraf Rejouan, software developer"
-                fill
-                priority
-                quality={90}
-                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 60vw"
-                className="object-cover object-center dark:brightness-90"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-paper mix-blend-multiply dark:hidden"
-              />
-            </div>
-            <p className="eyebrow mt-3">Tunis, Tunisia</p>
           </div>
         </div>
 
