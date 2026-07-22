@@ -1,43 +1,50 @@
 import Header from "@/components/header";
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { fontVariables } from "@/lib/fonts";
 import ActiveSectionContextProvider from "@/context/active-section-context";
 import Footer from "@/components/footer";
-import ThemeSwitch from "@/components/theme-switch";
 import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import type { Metadata } from "next";
 
-const inter = Inter({ subsets: ["latin"] });
+// Production URL is the sensible default. VERCEL_URL is the *deployment-specific*
+// hostname, so using it made canonical/OG URLs resolve against a preview host;
+// NEXT_PUBLIC_SITE_URL still overrides for anyone who needs it.
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
-const title = "Achraf REJOUAN | Portfolio";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://achrafrejouan.vercel.app";
+
+const title = "Achraf Rejouan — Software Developer";
 const description =
-  "Software developer portfolio showcasing backend engineering, microservices, AI platforms, and full-stack projects.";
+  "Backend engineer building secure, event-driven systems with Spring Boot, Kafka, and AI-integrated platforms. Selected work, background, and contact.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  authors: [{ name: "Achraf Rejouan" }],
+  creator: "Achraf Rejouan",
+  alternates: { canonical: "/" },
+  // og:image is supplied by app/opengraph-image.tsx (1200×630), resolved against
+  // metadataBase — so no manually-listed square image here anymore.
   openGraph: {
     title,
     description,
     url: "/",
-    siteName: "Achraf REJOUAN Portfolio",
-    images: [
-      {
-        url: "/photoMe.png",
-        width: 814,
-        height: 812,
-        alt: "Achraf REJOUAN portfolio preview",
-      },
-    ],
+    siteName: "Achraf Rejouan",
+    locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
+
+// Runs before first paint: applies the saved/preferred theme and marks the
+// document as JS-capable, so dark-mode users never see a flash of light theme
+// and no-JS users still get fully visible (un-hidden) content.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}document.documentElement.classList.add("js");})();`;
 
 export default function RootLayout({
   children,
@@ -45,20 +52,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <body
-        className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90`}
-      >
-        <div
-          className="absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] 
-    bg-gradient-to-br from-indigo-200 via-white to-purple-200 
-    dark:from-indigo-900 dark:via-gray-900 dark:to-purple-900"
-        ></div>
-        <div
-          className="absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] 
-    bg-gradient-to-tr from-teal-200 via-white to-blue-200 
-    dark:from-teal-900 dark:via-gray-900 dark:to-blue-900"
-        ></div>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <body className="relative pt-16 sm:pt-20">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+
+        <a
+          href="#content"
+          className="sr-only rounded-sm bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000]"
+        >
+          Skip to content
+        </a>
 
         <ThemeContextProvider>
           <ActiveSectionContextProvider>
@@ -66,8 +69,17 @@ export default function RootLayout({
             {children}
             <Footer />
 
-            <Toaster position="top-right" />
-            <ThemeSwitch />
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                style: {
+                  background: "var(--ink)",
+                  color: "var(--paper)",
+                  borderRadius: "var(--r-1)",
+                  fontSize: "var(--step-meta)",
+                },
+              }}
+            />
           </ActiveSectionContextProvider>
         </ThemeContextProvider>
       </body>

@@ -1,13 +1,15 @@
 "use client";
 
-import { useRef } from "react";
+import React from "react";
 import type { ProjectData } from "@/lib/data";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import clsx from "clsx";
 import { FaGithub } from "react-icons/fa";
+import { BsArrowUpRight } from "react-icons/bs";
+import Reveal from "./reveal";
 
-type ProjectProps = ProjectData;
+type ProjectProps = ProjectData & { index: number };
 
 export default function Project({
   title,
@@ -18,106 +20,113 @@ export default function Project({
   githubUrl,
   status,
   featured,
+  index,
 }: ProjectProps) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["0 1", "1.2 1"],
-  });
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
+  // Alternate which side the image plate sits on. Explicit column starts do the
+  // positioning, so DOM order stays image-then-text for every block (predictable
+  // for screen readers) regardless of the visual side.
+  const imageLeft = index % 2 === 0;
+  const isRepo = githubUrl === url;
+  const primaryLabel = isRepo ? "View repository" : "Visit site";
+  const number = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.article
-      ref={ref}
-      style={{
-        scale: scaleProgress,
-        opacity: opacityProgress,
-      }}
-      className="group flex h-full flex-col overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition hover:bg-gray-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-    >
-      <div className="relative aspect-[16/10] overflow-hidden bg-gray-200 dark:bg-white/5">
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={`${title} preview`}
-            fill
-            quality={95}
-            sizes="(min-width: 768px) 32rem, 100vw"
-            className="object-cover transition duration-300 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div className="flex h-full flex-col justify-between bg-gray-950 p-5 text-white">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-teal-200">
-              <span>TalentMatcher</span>
-              <span>AI Scoring</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              {["Gateway", "Kafka", "NLP", "Oracle"].map((item) => (
-                <div
-                  className="rounded-md border border-white/10 bg-white/10 px-3 py-2"
-                  key={item}
-                >
-                  {item}
+    <Reveal as="article">
+      <div className="grid-12 items-center gap-y-6">
+        {/* Image plate — fixed 16:10 well on the sunk surface, image contained
+            (never cropped) so the four different source ratios read as one
+            consistent specimen. */}
+        <div
+          className={clsx(
+            "col-span-12 md:row-start-1 md:col-span-7",
+            imageLeft ? "md:col-start-1" : "md:col-start-6"
+          )}
+        >
+          <Link
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${title} — ${primaryLabel.toLowerCase()}`}
+            className="group block"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-paper-sunk">
+              {imageUrl ? (
+                <div className="absolute inset-3 sm:inset-4">
+                  <Image
+                    src={imageUrl}
+                    alt={`${title} preview`}
+                    fill
+                    quality={90}
+                    sizes="(min-width: 768px) 58vw, 100vw"
+                    className="object-contain object-center transition-transform duration-3 ease-out group-hover:scale-[1.02]"
+                  />
                 </div>
-              ))}
+              ) : null}
             </div>
-            <div className="h-2 rounded-full bg-white/10">
-              <div className="h-2 w-4/5 rounded-full bg-teal-300"></div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="mb-3 flex flex-wrap gap-2">
-          {featured && (
-            <span className="rounded-full border border-gray-900/10 bg-white px-3 py-1 text-xs font-semibold text-gray-800 dark:border-white/10 dark:bg-white/10 dark:text-white/80">
-              Featured
-            </span>
-          )}
-          {status && (
-            <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-100">
-              {status}
-            </span>
-          )}
-          {githubUrl && (
-            <Link
-              className="inline-flex items-center gap-1 rounded-full border border-gray-900/10 bg-white px-3 py-1 text-xs font-semibold text-gray-800 transition hover:border-gray-900/30 hover:text-gray-950 dark:border-white/10 dark:bg-white/10 dark:text-white/80 dark:hover:border-white/30 dark:hover:text-white"
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaGithub />
-              GitHub
-            </Link>
-          )}
+          </Link>
         </div>
 
-        <h3 className="text-2xl font-semibold">{title}</h3>
-        <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">
-          {description}
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <li
-              className="rounded-full bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white dark:text-white/80"
-              key={tag}
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-
-        <Link
-          className="mt-5 inline-flex w-fit items-center rounded-full border border-gray-900/20 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-gray-900 hover:bg-gray-900 hover:text-white dark:border-white/20 dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-gray-900"
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
+        {/* Text column */}
+        <div
+          className={clsx(
+            "col-span-12 md:row-start-1 md:col-span-5",
+            imageLeft ? "md:col-start-8" : "md:col-start-1"
+          )}
         >
-          {githubUrl === url ? "View GitHub" : "View project"}
-        </Link>
+          <p className="eyebrow">
+            {number}
+            {featured ? " / Featured" : ""}
+            {status ? ` / ${status}` : ""}
+          </p>
+
+          <h3 className="mt-4 text-title-sm text-ink">
+            <Link
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline"
+            >
+              {title}
+            </Link>
+          </h3>
+
+          <p className="mt-3 max-w-measure text-body leading-relaxed text-ink-muted">
+            {description}
+          </p>
+
+          <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+            {tags.map((tag) => (
+              <li key={tag} className="eyebrow">
+                {tag}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline inline-flex items-center gap-1.5 text-body text-ink"
+            >
+              {primaryLabel}
+              <BsArrowUpRight className="text-[0.8em]" aria-hidden="true" />
+            </Link>
+
+            {githubUrl && !isRepo ? (
+              <Link
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline inline-flex items-center gap-1.5 text-body text-ink-muted"
+              >
+                <FaGithub aria-hidden="true" />
+                Source
+              </Link>
+            ) : null}
+          </div>
+        </div>
       </div>
-    </motion.article>
+    </Reveal>
   );
 }

@@ -2,50 +2,59 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { motion } from "framer-motion";
-import { useSectionInView } from "@/lib/hooks";
+import RegisterRow from "./register-row";
+import Reveal from "./reveal";
+import { useSectionInView } from "@/lib/observe";
+
+// The three bullets, verbatim — now register rows so About rhymes with Stack.
+const facets = [
+  {
+    label: "Backend",
+    body: "Spring Boot microservices, REST APIs, JPA, and secure OAuth2/PKCE flows.",
+  },
+  {
+    label: "Systems",
+    body: "Kafka event flows, Oracle XE schemas, Docker, and service integration.",
+  },
+  {
+    label: "AI",
+    body: "SBERT matching, hybrid ranking, explainability, and candidate analytics.",
+  },
+];
 
 export default function About() {
   const { ref } = useSectionInView("About");
 
   return (
-    <motion.section
-      ref={ref}
-      className="mb-28 max-w-[45rem] scroll-mt-28 text-center leading-8 sm:mb-40"
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.175 }}
-      id="about"
-    >
-      <SectionHeading>About me</SectionHeading>
-      <p className="text-lg text-neutral-800 dark:text-neutral-200">
-        I'm a final-year Information Systems Development student at ISET Zaghouan
-        focused on backend engineering, distributed systems, and AI-integrated
-        platforms. I build secure, event-driven applications with Spring Boot,
-        Kafka, Keycloak, Oracle, and Angular, including TalentMatcher, an
-        SBERT-powered recruitment platform with explainable hybrid scoring.
-      </p>
+    <section id="about" ref={ref} className="w-full scroll-mt-28 mb-28 sm:mb-40">
+      <div className="wrap">
+        <SectionHeading eyebrow="01 / About">About me</SectionHeading>
 
-      <ul className="mx-auto mt-6 max-w-[38rem] list-disc space-y-2 pl-5 text-left text-lg text-neutral-800 dark:text-neutral-200">
-        <li>
-          <span className="font-semibold text-neutral-900 dark:text-white">
-            Backend:
-          </span>{" "}
-          Spring Boot microservices, REST APIs, JPA, and secure OAuth2/PKCE flows.
-        </li>
-        <li>
-          <span className="font-semibold text-neutral-900 dark:text-white">
-            Systems:
-          </span>{" "}
-          Kafka event flows, Oracle XE schemas, Docker, and service integration.
-        </li>
-        <li>
-          <span className="font-semibold text-neutral-900 dark:text-white">
-            AI:
-          </span>{" "}
-          SBERT matching, hybrid ranking, explainability, and candidate analytics.
-        </li>
-      </ul>
-    </motion.section>
+        {/* Lead prose, indented to column 4 so it lines up with where the row
+            content below begins — that alignment is the section's rhythm. */}
+        <div className="grid-12">
+          <Reveal className="col-span-12 md:col-span-9 md:col-start-4">
+            <p className="max-w-measure text-lead leading-relaxed text-ink-muted">
+              I&apos;m a final-year Information Systems Development student at ISET
+              Zaghouan focused on backend engineering, distributed systems, and
+              AI-integrated platforms. I build secure, event-driven applications
+              with Spring Boot, Kafka, Keycloak, Oracle, and Angular, including{" "}
+              <span className="text-ink">TalentMatcher</span>, an SBERT-powered
+              recruitment platform with explainable hybrid scoring.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-12 sm:mt-16">
+          {facets.map((facet, i) => (
+            <Reveal key={facet.label} index={i}>
+              <RegisterRow meta={facet.label}>
+                <p className="text-lead text-ink">{facet.body}</p>
+              </RegisterRow>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

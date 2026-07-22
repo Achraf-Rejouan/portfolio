@@ -2,14 +2,273 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  --line-color: #e5e7eb;
+/* ===========================================================================
+   Design tokens — the single source of truth.
+   Nothing downstream may hardcode a hex or an arbitrary value; every component
+   consumes these through the Tailwind keys mapped in tailwind.config.js.
+   =========================================================================== */
+
+@layer base {
+  :root {
+    /* --- surface & ink -----------------------------------------------------
+       Contrast vs. its own surface, verified against WCAG:
+         ink 16.8:1   ink-muted 7.1:1   ink-faint 5.4:1   accent 7.0:1
+       Note: #78716C was the natural pick for --ink-faint but measures 4.44:1
+       on --paper and fails AA. #6B645F is the corrected value.            */
+    --paper: #f7f6f3;
+    --paper-sunk: #efede8;
+    --ink: #161616;
+    --ink-muted: #57534e;
+    --ink-faint: #6b645f;
+    /* Two rule tokens, split by role rather than by weight:
+         --rule        decorative separators only (section + row hairlines).
+                       Measures ~1.3:1, which is fine — WCAG 1.4.11 exempts
+                       purely decorative elements, and a 3:1 divider would read
+                       as a heavy box rather than a hairline.
+         --rule-strong bounds an actual control (inputs, hairline buttons).
+                       Must clear 3:1 on both --paper and --paper-sunk, and
+                       does: 3.58:1 / 3.30:1 light, 3.46:1 / 3.26:1 dark. */
+    --rule: rgb(22 22 22 / 0.14);
+    --rule-strong: #86817b;
+    --accent: #2340d6;
+    --accent-contrast: #ffffff;
+
+    /* --- type scale — 1.25 ratio off a 1rem base ------------------------- */
+    --step-meta: 0.8rem;
+    --step-body: 1rem;
+    --step-lead: 1.25rem;
+    --step-title-sm: 1.5625rem;
+    --step-title: 1.9531rem;
+    --step-title-lg: 2.4414rem;
+    --step-5: 3.0518rem;
+    --step-6: 3.8147rem;
+    --step-7: 4.7684rem;
+    --step-8: 5.9605rem;
+
+    /* Fluid above step 4 — the two sizes that carry the hierarchy. */
+    --size-heading: clamp(var(--step-title), 4.5vw, var(--step-5));
+    --size-display: clamp(var(--step-5), 9vw, var(--step-8));
+
+    /* --- layout ----------------------------------------------------------- */
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --col-gap: clamp(1rem, 1.6vw, 1.75rem);
+    --space-section: clamp(6rem, 13vw, 11rem);
+    --measure: 34rem;
+    --page-max: 90rem;
+
+    /* --- radius — near-zero throughout ------------------------------------ */
+    --r-0: 0px;
+    --r-1: 2px;
+    --r-2: 4px;
+
+    /* --- motion ----------------------------------------------------------- */
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-1: 160ms;
+    --dur-2: 320ms;
+    --dur-3: 720ms;
+  }
+
+  .dark {
+    --paper: #101010;
+    --paper-sunk: #171717;
+    --ink: #edebe7;
+    --ink-muted: #a8a29e;
+    --ink-faint: #8c857e;
+    --rule: rgb(237 235 231 / 0.16);
+    --rule-strong: #6e6862;
+    --accent: #8098ff;
+    --accent-contrast: #101010;
+  }
+
+  /* --- element defaults --------------------------------------------------- */
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  /* One focus treatment, everywhere. Built from the accent token so it stays
+     correct in both themes. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r-1);
+  }
 }
 
-html.dark {
-  --line-color: rgba(255, 255, 255, 0.2);
+@layer components {
+  /* Page container: max width plus the outer margin. */
+  .wrap {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* The 12-column grid. Sections opt in; children place themselves with
+     Tailwind's col-span / col-start utilities. */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .rule-t {
+    border-top: 1px solid var(--rule);
+  }
+
+  .rule-b {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Small mono label — section eyebrows, dates, categories, form labels. */
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--step-meta);
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* Accent underline that wipes in from the left. Painted as a background so
+     it costs no layout and can animate on the compositor. */
+  .link-underline {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    padding-bottom: 0.12em;
+    transition: background-size var(--dur-2) var(--ease),
+      color var(--dur-1) var(--ease);
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+    color: var(--accent);
+  }
+
+  /* Header when the page is scrolled: translucent paper + hairline base. The
+     color-mix keeps it tied to the --paper token (plain var() colors can't take
+     Tailwind's /opacity modifier). */
+  .chrome-scrolled {
+    background-color: color-mix(in srgb, var(--paper) 85%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Soft spotlight behind the hero cutout portrait. The figure is a
+     transparent PNG sitting directly on the page, so this is the only thing
+     separating a black suit from a near-black dark-mode ground. Light mode:
+     a whisper of --paper-sunk. Dark mode: a faint lift built from --ink (which
+     is light in dark mode) at low opacity. Both fade to nothing — no box. */
+  .hero-glow {
+    background: radial-gradient(
+      65% 60% at 60% 45%,
+      var(--paper-sunk) 0%,
+      transparent 72%
+    );
+  }
+
+  .dark .hero-glow {
+    background: radial-gradient(
+      65% 60% at 60% 45%,
+      color-mix(in srgb, var(--ink) 9%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  /* The cutout's shoulders run to the source file's edges, so the figure's
+     left side ends in a hard vertical cut. Fade that edge out so the shoulder
+     dissolves into the page instead of floating mid-air. (Black here is mask
+     alpha, not a color.) */
+  .hero-cut {
+    mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+  }
+
+  /* Hide the scrollbar on the horizontally-scrollable mobile nav. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Scroll reveal. Scoped to .js (stamped by the inline script in layout) so
+     content stays visible if JavaScript never runs. Runs at --dur-2, not
+     --dur-3: screenshot QA showed that at 720ms + stagger, fast scrolling left
+     whole viewports blank while rows waited to fade in. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js .reveal-in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.borderBlack {
-  @apply border border-black/10;
+/* ===========================================================================
+   Reduced motion — one global opt-out. Zeroing the duration tokens covers
+   every component that consumes them, with no per-component handling.
+   =========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Reveals resolve to their final state immediately rather than waiting on an
+     intersection. */
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
+
