@@ -25,17 +25,26 @@ export default function Intro() {
             </h1>
           </div>
 
-          {/* Portrait as a plain plate — no ring, no shadow, no emoji. */}
+          {/* Portrait as a plain plate — no ring, no shadow, no emoji. The
+              source is exactly 4:5 on pure white; the hairline frames it and
+              the multiply overlay maps that white onto --paper so it reads as
+              an intentional plate, not a cool rectangle. In dark mode the
+              overlay would crush the photo, so it's hidden and the image is
+              dimmed a touch instead. */}
           <div className="col-span-7 sm:col-span-4 lg:col-span-3 lg:col-start-10">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-paper-sunk">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-rule bg-paper-sunk">
               <Image
-                src="/photoMe.png"
-                alt="Achraf Rejouan"
+                src="/imageME.png"
+                alt="Achraf Rejouan, software developer"
                 fill
                 priority
                 quality={90}
                 sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 60vw"
-                className="object-cover object-center"
+                className="object-cover object-center dark:brightness-90"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-paper mix-blend-multiply dark:hidden"
               />
             </div>
             <p className="eyebrow mt-3">Tunis, Tunisia</p>
