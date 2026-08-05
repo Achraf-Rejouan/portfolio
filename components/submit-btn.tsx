@@ -9,7 +9,7 @@ export default function SubmitBtn() {
     <button
       type="submit"
       disabled={pending}
-      className="group inline-flex w-fit items-center justify-center gap-2 rounded-sm bg-ink px-6 py-3 text-body text-paper transition-colors duration-1 hover:bg-accent hover:text-accent-contrast disabled:opacity-60"
+      className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-ink px-6 py-3 text-body text-paper transition-colors duration-1 hover:bg-accent hover:text-accent-contrast disabled:opacity-60 sm:w-fit"
     >
       {pending ? (
         "Sending…"

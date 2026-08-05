@@ -26,7 +26,7 @@ export default function About() {
   const { ref } = useSectionInView("About");
 
   return (
-    <section id="about" ref={ref} className="w-full scroll-mt-28 mb-28 sm:mb-40">
+    <section id="about" ref={ref} className="w-full scroll-mt-28 mb-20 sm:mb-40">
       <div className="wrap">
         <SectionHeading eyebrow="01 / About">About me</SectionHeading>
 

@@ -45,9 +45,11 @@
     --step-7: 4.7684rem;
     --step-8: 5.9605rem;
 
-    /* Fluid above step 4 — the two sizes that carry the hierarchy. */
+    /* Fluid above step 4 — the two sizes that carry the hierarchy. The display
+       floor is well below step-5 so the hero headline shrinks on small phones
+       instead of wrapping awkwardly; the cap keeps the desktop size intact. */
     --size-heading: clamp(var(--step-title), 4.5vw, var(--step-5));
-    --size-display: clamp(var(--step-5), 9vw, var(--step-8));
+    --size-display: clamp(2.25rem, 8.5vw, var(--step-8));
 
     /* --- layout ----------------------------------------------------------- */
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -86,9 +88,14 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Guard against any single element pushing the page wider than the
+       viewport on mobile. The header is position:fixed (not sticky), so
+       clipping the x-axis here has no side effects. */
+    overflow-x: hidden;
   }
 
   body {
+    overflow-x: hidden;
     background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;

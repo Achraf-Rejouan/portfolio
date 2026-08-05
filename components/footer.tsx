@@ -23,7 +23,7 @@ export default function Footer() {
                   href={s.href}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="link-underline text-meta text-ink-muted"
+                  className="link-underline inline-flex min-h-11 items-center text-meta text-ink-muted sm:min-h-0"
                 >
                   {s.label}
                 </a>

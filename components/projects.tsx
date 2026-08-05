@@ -13,7 +13,7 @@ export default function Projects() {
     <section
       id="projects"
       ref={ref}
-      className="w-full scroll-mt-28 mb-28 sm:mb-40"
+      className="w-full scroll-mt-28 mb-20 sm:mb-40"
     >
       <div className="wrap">
         <SectionHeading
