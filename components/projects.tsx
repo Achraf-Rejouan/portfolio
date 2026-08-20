@@ -18,7 +18,7 @@ export default function Projects() {
       <div className="wrap">
         <SectionHeading
           eyebrow="02 / Selected work"
-          intro="A few things I've built end to end — backend systems, a real-time app, and an AI-assisted platform."
+          intro="Three flagship systems that trace a deliberate arc — distributed architecture, backend correctness under failure, and data engineering end to end — followed by supporting work."
         >
           Selected work
         </SectionHeading>

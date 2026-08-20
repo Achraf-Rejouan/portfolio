@@ -15,7 +15,7 @@ const siteUrl =
 
 const title = "Achraf Rejouan — Software Developer";
 const description =
-  "Backend engineer building secure, event-driven systems with Spring Boot, Kafka, and AI-integrated platforms. Selected work, background, and contact.";
+  "Backend developer building distributed Java and Spring Boot systems on Kafka and PostgreSQL — measured under load and failure. Selected work, background, and contact.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

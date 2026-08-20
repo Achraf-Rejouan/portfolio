@@ -11,7 +11,7 @@ import { ImageResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const alt =
-  "Achraf Rejouan — Software Developer. Backend engineering with Spring Boot, Kafka, and AI platforms.";
+  "Achraf Rejouan — Software Developer. Distributed Java and Spring Boot systems on Kafka and PostgreSQL.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -75,7 +75,7 @@ export default function OpengraphImage() {
               color: INK_MUTED,
             }}
           >
-            Backend engineering — Spring Boot · Kafka · AI platforms
+            Backend engineering — Spring Boot · Kafka · PostgreSQL
           </div>
         </div>
 

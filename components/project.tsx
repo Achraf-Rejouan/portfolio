@@ -61,7 +61,22 @@ export default function Project({
                     className="object-contain object-center transition-transform duration-3 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
-              ) : null}
+              ) : (
+                // No screenshot: render the stack as a mono "spec sheet" so the
+                // plate reads as an intentional specimen rather than an empty well.
+                <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
+                  <span className="eyebrow">
+                    {isRepo ? "Repository" : "Live"}
+                  </span>
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                    {tags.map((tag) => (
+                      <li key={tag} className="eyebrow text-ink-muted">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </Link>
         </div>

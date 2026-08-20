@@ -53,10 +53,11 @@ export default function Intro() {
         </div>
 
         <p className="mt-6 max-w-measure text-lead leading-relaxed text-ink-muted sm:mt-10">
-          Spring Boot microservices, Kafka event streaming, and AI-integrated
-          platforms — for teams that need systems to stay correct under load, not
-          just pass a demo. Final-year Information Systems Development student at
-          ISET Zaghouan, Tunisia.
+          Backend developer building distributed Java and Spring Boot systems on
+          Kafka and PostgreSQL — designed to stay correct under concurrency and
+          failure, and measured under load and crash injection rather than
+          asserted. Licence Appliquée en Informatique (Excellent) from ISET
+          Zaghouan, with two internships at Arabsoft.
         </p>
 
         {/* On mobile: the two primary CTAs share one full-width row, the socials
