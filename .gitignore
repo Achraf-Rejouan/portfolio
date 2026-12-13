@@ -27,6 +27,10 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# local-only agent/hook state (personal overrides + install consent)
+.claude/settings.local.json
+.impeccable/config.local.json
+
 # vercel
 .vercel
 

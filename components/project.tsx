@@ -15,6 +15,7 @@ export default function Project({
   title,
   description,
   tags,
+  spec,
   imageUrl,
   url,
   githubUrl,
@@ -49,7 +50,23 @@ export default function Project({
             aria-label={`${title} — ${primaryLabel.toLowerCase()}`}
             className="group block"
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-paper-sunk">
+            <div
+              className={clsx(
+                "relative overflow-hidden rounded-sm bg-paper-sunk",
+                imageUrl ? (
+                  // One fixed 16:10 well for every screenshot, contained rather
+                  // than cropped, so four different source ratios read as one
+                  // consistent specimen.
+                  "aspect-[16/10]"
+                ) : (
+                  // No screenshot: the well hugs its own copy instead of
+                  // standing in as a 16:10 void, and never repeats the tag
+                  // list already in the text column. The floor keeps it from
+                  // collapsing to a sliver when a row is short.
+                  "flex min-h-[16rem] flex-col justify-between p-6 sm:p-8"
+                )
+              )}
+            >
               {imageUrl ? (
                 <div className="absolute inset-3 sm:inset-4">
                   <Image
@@ -62,20 +79,24 @@ export default function Project({
                   />
                 </div>
               ) : (
-                // No screenshot: render the stack as a mono "spec sheet" so the
-                // plate reads as an intentional specimen rather than an empty well.
-                <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
+                <>
                   <span className="eyebrow">
                     {isRepo ? "Repository" : "Live"}
                   </span>
-                  <ul className="flex flex-wrap gap-x-4 gap-y-1">
-                    {tags.map((tag) => (
-                      <li key={tag} className="eyebrow text-ink-muted">
-                        {tag}
-                      </li>
+                  <dl className="mt-6 sm:mt-8">
+                    {spec?.map((row) => (
+                      <div
+                        key={row.label}
+                        className="rule-t grid grid-cols-1 gap-0.5 py-2.5 sm:grid-cols-12 sm:gap-col sm:py-3"
+                      >
+                        <dt className="eyebrow sm:col-span-4">{row.label}</dt>
+                        <dd className="text-body text-ink sm:col-span-8">
+                          {row.value}
+                        </dd>
+                      </div>
                     ))}
-                  </ul>
-                </div>
+                  </dl>
+                </>
               )}
             </div>
           </Link>

@@ -40,30 +40,32 @@ export default function Intro() {
           centred in the full-screen hero on md+. z-10 keeps it above the
           absolute desktop portrait. */}
       <div className="wrap relative z-10 flex flex-1 flex-col justify-start md:justify-center">
-        <p className="eyebrow">Achraf Rejouan / Software Developer</p>
+        <p className="eyebrow">Achraf Rejouan / Full-Stack Developer</p>
 
         <div className="mt-6 grid-12 items-end gap-y-10 sm:mt-8">
           {/* Statement — leads, spans most of the width; on large screens it
               may run slightly into the portrait's column. Intentional. */}
           <div className="col-span-12 lg:col-span-8">
             <h1 className="text-display text-ink">
-              I build secure, event-driven backends.
+              I build full-stack web systems — and backends that hold up under
+              failure.
             </h1>
           </div>
         </div>
 
-        <p className="mt-6 max-w-measure text-lead leading-relaxed text-ink-muted sm:mt-10">
-          Backend developer building distributed Java and Spring Boot systems on
-          Kafka and PostgreSQL — designed to stay correct under concurrency and
-          failure, and measured under load and crash injection rather than
-          asserted. Licence Appliquée en Informatique (Excellent) from ISET
-          Zaghouan, with two internships at Arabsoft.
+        <p className="hero-lead mt-6 max-w-measure text-lead leading-relaxed text-ink-muted sm:mt-10">
+          Full-stack developer in Tunisia. Licence Appliquée en Informatique
+          (Excellent, 2026) from ISET Zaghouan, now in the ISID master&apos;s,
+          with two internships at Arabsoft. I build event-driven Java and Spring
+          Boot systems on Kafka and PostgreSQL, and Symfony and Laravel
+          services, verified under load and crash injection rather than
+          asserted.
         </p>
 
         {/* On mobile: the two primary CTAs share one full-width row, the socials
             a row beneath. On sm+ the wrappers collapse (display: contents) so
             everything flows into one flex-wrap row, exactly as before. */}
-        <div className="mt-8 flex flex-col gap-5 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-4">
+        <div className="hero-actions mt-8 flex flex-col gap-5 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-4">
           <div className="flex gap-3 sm:contents">
             <Link
               href="#contact"
@@ -71,7 +73,7 @@ export default function Intro() {
                 setActiveSection("Contact");
                 setTimeOfLastClick(Date.now());
               }}
-              className="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-sm bg-ink px-6 py-3 text-body text-paper transition-colors duration-1 hover:bg-accent hover:text-accent-contrast sm:flex-none"
+              className="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-ink px-5 py-3 text-body text-paper transition-colors duration-1 hover:bg-accent hover:text-accent-contrast sm:flex-none sm:px-6"
             >
               Get in touch
               <BsArrowRight
@@ -82,8 +84,8 @@ export default function Intro() {
 
             <a
               href="/CV.pdf"
-              download
-              className="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-sm border border-rule-strong px-6 py-3 text-body text-ink transition-colors duration-1 hover:border-accent hover:text-accent sm:flex-none"
+              download="Achraf-Rejouan-CV.pdf"
+              className="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-rule-strong px-5 py-3 text-body text-ink transition-colors duration-1 hover:border-accent hover:text-accent sm:flex-none sm:px-6"
             >
               Download CV
               <HiDownload

@@ -4,7 +4,7 @@ import React from "react";
 import SectionHeading from "./section-heading";
 import RegisterRow from "./register-row";
 import Reveal from "./reveal";
-import { experiencesData } from "@/lib/data";
+import { credentialsData, experiencesData } from "@/lib/data";
 import { useSectionInView } from "@/lib/observe";
 
 export default function Experience() {
@@ -28,6 +28,22 @@ export default function Experience() {
                 <p className="mt-3 max-w-measure text-body leading-relaxed text-ink-muted">
                   {item.description}
                 </p>
+              </RegisterRow>
+            </Reveal>
+          ))}
+
+          {/* Credentials close the section on the same register rhythm, so they
+              read as part of Background rather than a section of their own. */}
+          {credentialsData.map((group, i) => (
+            <Reveal key={group.meta} index={experiencesData.length + i}>
+              <RegisterRow meta={group.meta}>
+                <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                  {group.items.map((item) => (
+                    <li key={item} className="text-body text-ink">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </RegisterRow>
             </Reveal>
           ))}

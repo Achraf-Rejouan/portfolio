@@ -18,7 +18,7 @@ export default function Projects() {
       <div className="wrap">
         <SectionHeading
           eyebrow="02 / Selected work"
-          intro="Three flagship systems that trace a deliberate arc — distributed architecture, backend correctness under failure, and data engineering end to end — followed by supporting work."
+          intro="Six systems that trace a deliberate arc (distributed architecture, application architecture, data engineering end to end, full-stack delivery), plus supporting work."
         >
           Selected work
         </SectionHeading>

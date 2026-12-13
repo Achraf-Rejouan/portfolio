@@ -13,9 +13,9 @@ import type { Metadata } from "next";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://achrafrejouan.vercel.app";
 
-const title = "Achraf Rejouan — Software Developer";
+const title = "Achraf Rejouan — Full-Stack Developer";
 const description =
-  "Backend developer building distributed Java and Spring Boot systems on Kafka and PostgreSQL — measured under load and failure. Selected work, background, and contact.";
+  "Full-stack developer building end-to-end web systems on Symfony, Laravel, Spring Boot and TypeScript — backends verified under load and crash injection rather than asserted. Selected work, background, and contact.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

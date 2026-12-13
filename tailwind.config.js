@@ -60,6 +60,12 @@ module.exports = {
         col: "var(--col-gap)",
       },
 
+      // Tailwind's default minHeight scale is only 0/full/screen/min/max/fit —
+      // no numeric spacing values — so `min-h-11` would silently compile to
+      // nothing. Extend it with the spacing scale so numeric min-heights do
+      // what the class says (44px+ tap targets rely on it).
+      minHeight: ({ theme }) => ({ ...theme("spacing") }),
+
       maxWidth: {
         measure: "var(--measure)",
         page: "var(--page-max)",

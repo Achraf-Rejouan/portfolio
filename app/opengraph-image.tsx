@@ -11,7 +11,7 @@ import { ImageResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const alt =
-  "Achraf Rejouan — Software Developer. Distributed Java and Spring Boot systems on Kafka and PostgreSQL.";
+  "Achraf Rejouan — Full-Stack Developer. Symfony, Laravel, Spring Boot and TypeScript, with backends verified under failure.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -75,7 +75,7 @@ export default function OpengraphImage() {
               color: INK_MUTED,
             }}
           >
-            Backend engineering — Spring Boot · Kafka · PostgreSQL
+            Full-stack — Symfony · Laravel · Spring Boot · TypeScript
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function OpengraphImage() {
             fontSize: 24,
           }}
         >
-          <span>Software Developer</span>
+          <span>Full-Stack Developer</span>
           <span style={{ color: INK_FAINT }}>Tunisia</span>
         </div>
       </div>

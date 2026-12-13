@@ -19,7 +19,7 @@ export default function Skills() {
       <div className="wrap">
         <SectionHeading
           eyebrow="03 / Stack"
-          intro="The tools I build with, grouped by where each one sits in a system."
+          intro="The tools I build with, grouped by depth rather than alphabetically, with what I would defend in an interview first."
         >
           Stack
         </SectionHeading>

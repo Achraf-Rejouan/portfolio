@@ -113,6 +113,14 @@
     text-wrap: balance;
   }
 
+  /* Prose gets `pretty` rather than `balance`: balance evens every line, which
+     is wrong for a paragraph, while pretty only rescues the last line — no
+     one-word orphans at the end of a measure. Falls back to `wrap` where
+     unsupported, so the cost is nil. */
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background-color: var(--accent);
     color: var(--accent-contrast);
@@ -276,6 +284,29 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===========================================================================
+   Short desktop viewports — 1280×720 / 1366×768 laptops and iPad landscape.
+   At the full 5.9605rem the hero statement plus its rhythm pushes the
+   Download CV action ~80px below the fold on those screens, so the display
+   cap and the two hero gaps tighten. Viewports taller than 820px keep the
+   full scale; widths below 1024px are untouched (they use the vw term, which
+   is already small). Unlayered on purpose — it has to outrank the Tailwind
+   utilities it refines.
+   =========================================================================== */
+@media (min-width: 1024px) and (max-height: 820px) {
+  :root {
+    --size-display: clamp(2.25rem, 6vw, 4.5rem);
+  }
+
+  #home .hero-lead {
+    margin-top: 1rem;
+  }
+
+  #home .hero-actions {
+    margin-top: 1.25rem;
   }
 }
 
